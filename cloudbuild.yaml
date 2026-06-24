@@ -5,7 +5,7 @@ steps:
   - name: 'gcr.io/cloud-builders/docker'
     args: ['push', '${_IMAGE}']
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
-    entrypoint: gcloud
+    entrypoint: 'gcloud'
     args: ['run', 'deploy', '${_SERVICE_NAME}', '--image=${_IMAGE}',
            '--region=${_REGION}', '--platform=managed', '--port=${_PORT}',
            '${_AUTH}', '--ingress=${_INGRESS}', '--quiet']
@@ -19,6 +19,6 @@ substitutions:
   _AUTH: '--allow-unauthenticated'
   _INGRESS: 'all'
 options:
-  logging: CLOUD_LOGGING_ONLY
+  logging: 'CLOUD_LOGGING_ONLY'
   substitution_option: 'ALLOW_LOOSE'
-timeout: 1200s
+timeout: '1200s'
