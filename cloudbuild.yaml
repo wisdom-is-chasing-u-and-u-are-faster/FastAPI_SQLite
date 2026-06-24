@@ -8,7 +8,7 @@ steps:
     entrypoint: gcloud
     args: ['run', 'deploy', '${_SERVICE_NAME}', '--image=${_IMAGE}',
            '--region=${_REGION}', '--platform=managed', '--port=${_PORT}',
-           '--allow-unauthenticated', '--quiet']
+           '${_AUTH}', '--ingress=${_INGRESS}', '--quiet']
 images:
   - '${_IMAGE}'
 substitutions:
@@ -16,6 +16,8 @@ substitutions:
   _REGION: 'us-central1'
   _IMAGE: 'gcr.io/PROJECT_ID/app:latest'
   _PORT: '8080'
+  _AUTH: '--allow-unauthenticated'
+  _INGRESS: 'all'
 options:
   logging: CLOUD_LOGGING_ONLY
   substitution_option: 'ALLOW_LOOSE'
